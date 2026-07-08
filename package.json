@@ -1,0 +1,36 @@
+{
+  "name": "rtk-mcp",
+  "version": "0.1.0",
+  "description": "MCP proxy that filters oversized tool responses (browser_snapshot, browser_take_screenshot, WebFetch) — the token-killer companion to rtk.",
+  "type": "module",
+  "bin": {
+    "rtk-mcp": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/cli.js",
+    "test": "node --test tests/**/*.test.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src tests --ext .ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "sharp": "^0.33.0",
+    "toml": "^3.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["mcp", "proxy", "token-optimization", "playwright", "claude"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KCuppens/rtk-mcp.git"
+  }
+}

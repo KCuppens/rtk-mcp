@@ -1,0 +1,29 @@
+# rtk-mcp config — copy to ~/.config/rtk-mcp/config.toml
+#
+# rtk-mcp wraps ANOTHER MCP server. Set [target] to whatever MCP server
+# you want to filter. In Claude Code, register rtk-mcp as your MCP server
+# and it will spawn the target internally.
+
+[target]
+# Example: wrap the Playwright MCP server.
+command = "npx"
+args = ["-y", "@playwright/mcp"]
+# env = { NODE_ENV = "production" }
+
+[filters.browser_take_screenshot]
+enabled = true
+maxLongEdge = 1024        # downscale so long edge is at most 1024px
+format = "webp"           # webp|png|jpeg — LLM tokens dimension-based; format is for disk
+quality = 85              # webp/jpeg quality 1-100
+minTriggerBytes = 20000   # skip filter for images already small
+
+[filters.browser_snapshot]
+enabled = true
+# Interactive roles (button, link, textbox, etc.) are ALWAYS preserved
+# regardless of what you list here — the filter refuses to drop them.
+dropRoles = ["separator"]
+minTriggerSize = 4000     # skip filter for snapshots already small
+
+[telemetry]
+# One JSON line per filtered call. Rotate manually.
+logPath = "~/.local/share/rtk-mcp/savings.jsonl"
