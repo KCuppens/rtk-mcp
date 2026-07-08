@@ -6,7 +6,12 @@ Wraps another MCP server (Playwright, custom, etc.), intercepts tool responses, 
 
 ## Status
 
-**Early scaffold.** Screenshot and snapshot filters are implemented; end-to-end testing against a real MCP server is pending. See [Roadmap](#roadmap).
+**Early scaffold.** Filters are implemented and benchmarked against real Playwright fixtures (see [BENCHMARKS.md](BENCHMARKS.md)):
+
+- **Screenshot filter**: 36–79% LLM token savings on captured fixtures, quality gates pass.
+- **Snapshot filter**: 0–0.6% savings on the fixtures tested. Structural role-pruning has diminishing returns on well-formed a11y trees. The screenshot filter is the primary win.
+
+End-to-end testing against a live Playwright MCP server is pending. See [Roadmap](#roadmap).
 
 ## Why
 
@@ -88,7 +93,10 @@ Consume with `jq`, tail, or a future `rtk gain --mcp` command.
 
 ## Roadmap
 
-- [ ] End-to-end test against a real Playwright MCP server
+- [x] Benchmark harness with quality gates (see [BENCHMARKS.md](BENCHMARKS.md))
+- [ ] End-to-end test against a real Playwright MCP server (needs `browser_snapshot` refs — current fixtures use `page.ariaSnapshot()`)
+- [ ] Smarter snapshot pruning: drop leaf regions with no interactive descendants (subtree-aware)
+- [ ] Additional benchmark fixtures: e-commerce, SPA-heavy, forms, admin dashboards
 - [ ] `WebFetch` selector-scoped extraction (if any MCP server exposes it)
 - [ ] Delta snapshots (diff vs prior snapshot within a session)
 - [ ] Config validator: `rtk-mcp --check`

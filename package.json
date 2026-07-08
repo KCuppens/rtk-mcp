@@ -13,7 +13,9 @@
     "start": "node dist/cli.js",
     "test": "node --test tests/**/*.test.js",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests --ext .ts"
+    "lint": "eslint src tests --ext .ts",
+    "bench:capture": "node bench/capture.mjs",
+    "bench": "npm run build && node bench/run.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
